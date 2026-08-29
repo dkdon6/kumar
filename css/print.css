@@ -1,0 +1,577 @@
+/* =========================================================
+   VEENA PHONEX - Universal Bulletproof Print Engine
+   Supports ANY Printer: Laser, Inkjet, Thermal 58mm, Thermal 80mm, A4, A5
+   ========================================================= */
+
+/* On-Screen Invoice Preview Container inside Modal */
+.bill-preview-container {
+    background: #ffffff;
+    color: #111827;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    transition: all 0.2s ease;
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+}
+
+/* Dedicated Native Print Area at root of body (Hidden on screen) */
+#printAreaWrapper {
+    display: none;
+    background: #ffffff;
+    color: #000000;
+}
+
+/* =========================================================
+   1. THERMAL 58mm (2-INCH MINI BLUETOOTH / POS PRINTER)
+   ========================================================= */
+.receipt-thermal-58 {
+    width: 240px;
+    padding: 8px 6px;
+    font-family: 'Courier New', Courier, monospace, 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #000000;
+    background: #ffffff;
+    margin: 0 auto;
+}
+
+.receipt-thermal-58 .shop-name {
+    font-size: 16px;
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.receipt-thermal-58 .shop-sub {
+    font-size: 10px;
+    text-align: center;
+    margin-bottom: 2px;
+}
+
+.receipt-thermal-58 .divider {
+    border-top: 1px dashed #000000;
+    margin: 6px 0;
+}
+
+.receipt-thermal-58 .info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    margin: 2px 0;
+}
+
+.receipt-thermal-58 .thermal-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0;
+    font-size: 10.5px;
+}
+
+.receipt-thermal-58 .thermal-table th {
+    text-align: left;
+    border-top: 1px dashed #000;
+    border-bottom: 1px dashed #000;
+    padding: 3px 0;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.receipt-thermal-58 .thermal-table td {
+    padding: 3px 0;
+    vertical-align: top;
+}
+
+.receipt-thermal-58 .item-imei-text {
+    font-size: 9.5px;
+    color: #222;
+    display: block;
+}
+
+.receipt-thermal-58 .total-highlight {
+    font-size: 13.5px;
+    font-weight: 900;
+    border-top: 1px dashed #000;
+    border-bottom: 1px dashed #000;
+    padding: 4px 0;
+    margin: 4px 0;
+}
+
+.receipt-thermal-58 .thermal-qr-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0;
+    text-align: center;
+}
+
+.receipt-thermal-58 .thermal-qr-box canvas {
+    max-width: 95px;
+    height: auto;
+}
+
+.receipt-thermal-58 .thermal-footer {
+    text-align: center;
+    font-size: 9.5px;
+    margin-top: 6px;
+}
+
+/* =========================================================
+   2. THERMAL 80mm (3-INCH STANDARD POS PRINTER)
+   ========================================================= */
+.receipt-thermal-80 {
+    width: 320px;
+    padding: 14px 10px;
+    font-family: 'Courier New', Courier, monospace, 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #000000;
+    background: #ffffff;
+    margin: 0 auto;
+}
+
+.receipt-thermal-80 .shop-name {
+    font-size: 19px;
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.receipt-thermal-80 .shop-sub {
+    font-size: 11px;
+    text-align: center;
+    margin-bottom: 2px;
+}
+
+.receipt-thermal-80 .divider {
+    border-top: 1px dashed #000000;
+    margin: 8px 0;
+}
+
+.receipt-thermal-80 .info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    margin: 3px 0;
+}
+
+.receipt-thermal-80 .thermal-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0;
+    font-size: 11.5px;
+}
+
+.receipt-thermal-80 .thermal-table th {
+    text-align: left;
+    border-top: 1px dashed #000;
+    border-bottom: 1px dashed #000;
+    padding: 4px 0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.receipt-thermal-80 .thermal-table td {
+    padding: 4px 0;
+    vertical-align: top;
+}
+
+.receipt-thermal-80 .item-imei-text {
+    font-size: 10px;
+    color: #222;
+    display: block;
+}
+
+.receipt-thermal-80 .total-highlight {
+    font-size: 15px;
+    font-weight: 900;
+    border-top: 1px dashed #000;
+    border-bottom: 1px dashed #000;
+    padding: 4px 0;
+    margin: 4px 0;
+}
+
+.receipt-thermal-80 .thermal-qr-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+    text-align: center;
+}
+
+.receipt-thermal-80 .thermal-qr-box canvas {
+    max-width: 115px;
+    height: auto;
+}
+
+.receipt-thermal-80 .thermal-footer {
+    text-align: center;
+    font-size: 10.5px;
+    margin-top: 8px;
+}
+
+/* =========================================================
+   3. A5 HALF-PAGE INVOICE (LASER / INKJET)
+   ========================================================= */
+.receipt-a5 {
+    width: 100%;
+    max-width: 580px;
+    padding: 16px 18px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #111827;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    margin: 0 auto;
+}
+
+.receipt-a5 .a5-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #4f46e5;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.receipt-a5 .a5-shop-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1e1b4b;
+}
+
+.receipt-a5 .a5-shop-meta {
+    font-size: 11px;
+    color: #334155;
+    line-height: 1.3;
+}
+
+.receipt-a5 .a5-invoice-badge {
+    text-align: right;
+}
+
+.receipt-a5 .a5-invoice-badge h2 {
+    font-size: 16px;
+    color: #4f46e5;
+    font-weight: 800;
+    margin-bottom: 2px;
+}
+
+.receipt-a5 .a5-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 11.5px;
+}
+
+.receipt-a5 .a5-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.receipt-a5 .a5-table th {
+    background: #4f46e5;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 6px 8px;
+    text-align: left;
+}
+
+.receipt-a5 .a5-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 11px;
+    vertical-align: top;
+}
+
+.receipt-a5 .a5-summary-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.receipt-a5 .a5-totals-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 8px 10px;
+    background: #ffffff;
+    font-size: 11.5px;
+}
+
+.receipt-a5 .a5-totals-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+}
+
+.receipt-a5 .a5-totals-row.grand-total {
+    border-top: 1.5px solid #4f46e5;
+    padding-top: 4px;
+    margin-top: 4px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #4f46e5;
+}
+
+/* =========================================================
+   4. A4 FULL-PAGE TAX INVOICE (LASER / INKJET)
+   ========================================================= */
+.receipt-a4 {
+    width: 100%;
+    max-width: 760px;
+    padding: 26px 28px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin: 0 auto;
+}
+
+.a4-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #4f46e5;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+}
+
+.a4-shop-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1e1b4b;
+    letter-spacing: -0.5px;
+}
+
+.a4-shop-tagline {
+    font-size: 12px;
+    color: #475569;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.a4-shop-meta {
+    font-size: 12px;
+    color: #334155;
+    line-height: 1.4;
+}
+
+.a4-invoice-badge {
+    text-align: right;
+}
+
+.a4-invoice-badge h2 {
+    font-size: 22px;
+    color: #4f46e5;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.a4-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+.a4-meta-col h4 {
+    font-size: 12px;
+    font-weight: 700;
+    color: #4f46e5;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.a4-meta-col p {
+    font-size: 12.5px;
+    color: #1e293b;
+    margin: 2px 0;
+}
+
+.a4-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+}
+
+.a4-table th {
+    background: #4f46e5;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    text-align: left;
+    border: 1px solid #4338ca;
+}
+
+.a4-table td {
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    font-size: 12.5px;
+    vertical-align: top;
+}
+
+.a4-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.a4-summary-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.a4-payment-info {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 12px;
+    background: #f8fafc;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.a4-qr-wrap canvas {
+    max-width: 90px;
+    height: auto;
+    border: 1px solid #cbd5e1;
+    padding: 4px;
+    background: #fff;
+}
+
+.a4-totals-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 12px 14px;
+    background: #ffffff;
+}
+
+.a4-totals-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    font-size: 13px;
+}
+
+.a4-totals-row.grand-total {
+    border-top: 2px solid #4f46e5;
+    padding-top: 6px;
+    margin-top: 6px;
+    font-size: 17px;
+    font-weight: 800;
+    color: #4f46e5;
+}
+
+.a4-terms-signature {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 14px;
+}
+
+.a4-terms h5 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    color: #475569;
+}
+
+.a4-terms ol, .a4-terms ul {
+    padding-left: 16px;
+    font-size: 10px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.a4-signature-box {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
+.a4-signature-box .sig-line {
+    width: 160px;
+    border-top: 1px solid #94a3b8;
+    margin-top: 35px;
+    margin-bottom: 4px;
+}
+
+.a4-signature-box span {
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* =========================================================
+   DIRECT NATIVE PRINT MEDIA RULES (@media print)
+   Hides everything and prints only #printAreaWrapper cleanly
+   ========================================================= */
+@media print {
+    html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Hide entire app UI, modals, headers, sidebars */
+    body > *:not(#printAreaWrapper) {
+        display: none !important;
+    }
+
+    /* Show only the dedicated print area */
+    #printAreaWrapper {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .receipt-a4, .receipt-a5, .receipt-thermal-80, .receipt-thermal-58 {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 auto !important;
+        padding: 2mm !important;
+    }
+
+    @page {
+        margin: 4mm;
+        size: auto;
+    }
+}
