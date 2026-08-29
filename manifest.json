@@ -1,5 +1,5 @@
 {
-  "name": "VEENA PHONEX - Mobile Billing &amp; POS Software",
+  "name": "VEENA PHONEX - Mobile Billing & POS Software",
   "short_name": "VEENA PHONEX",
   "start_url": "./index.html",
   "display": "standalone",
@@ -7,15 +7,14 @@
   "theme_color": "#6366f1",
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "icons/icon-192.svg",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/svg+xml"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "icons/icon-512.svg",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/svg+xml"
     }
-  ],
-  "id": "Deepakapp"
+  ]
 }
